@@ -11,10 +11,7 @@
   "plugins": [
     {
       "name": "superpowers-symfony",
-      "source": {
-        "source": "github",
-        "repo": "dev-toolings/superpowers-symfony"
-      },
+      "source": "./",
       "description": "Symfony toolkit for coding agents: TDD (Pest/PHPUnit), Doctrine ORM, API Platform, Messenger, Voters, quality checks, architecture patterns, and specialized agents",
       "version": "0.4.0",
       "author": {
