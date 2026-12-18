@@ -1,5 +1,13 @@
 # Release Notes
 
+## Unreleased
+
+### Fixed
+- Moved `bin/symfony-context` to `tools/symfony-context`. claude.ai-hosted
+  marketplaces reject plugins with a top-level `bin/` directory
+  (`marketplace_sync_bin_directory_not_allowed`), so the sync failed. The
+  SessionStart hook, docs, CI and generated adapters now point at the new path.
+
 ## v0.4.0
 
 ### API Platform 5, with the LTS line kept

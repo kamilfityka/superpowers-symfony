@@ -191,7 +191,7 @@ function validateClaudeCode(p: Pivot): void {
     }
   }
 
-  for (const f of ['hooks/hooks.json', 'bin/symfony-context', 'hooks/session-start.sh']) {
+  for (const f of ['hooks/hooks.json', 'tools/symfony-context', 'hooks/session-start.sh']) {
     const abs = join(ROOT, f);
     if (!existsSync(abs)) { err(f, 'missing'); continue; }
     if (!f.endsWith('.json') && !(statSync(abs).mode & 0o111)) err(f, 'not executable');

@@ -25,7 +25,7 @@ function indexBody(p: Pivot, howToOpen: string): string {
     ``,
     `${p.skills.length} skills are available in this repository. ${howToOpen}`,
     ``,
-    `Run \`./bin/symfony-context\` first to detect the Symfony version, Docker setup`,
+    `Run \`./tools/symfony-context\` first to detect the Symfony version, Docker setup`,
     `and test runner before issuing any command.`,
     ``,
     compactRouter(p),

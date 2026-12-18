@@ -2,9 +2,9 @@ name: Test symfony-context CLI
 
 on:
   push:
-    paths: ['bin/**', 'hooks/**', '.github/workflows/test-context-cli.yml']
+    paths: ['tools/**', 'hooks/**', '.github/workflows/test-context-cli.yml']
   pull_request:
-    paths: ['bin/**', 'hooks/**', '.github/workflows/test-context-cli.yml']
+    paths: ['tools/**', 'hooks/**', '.github/workflows/test-context-cli.yml']
   workflow_dispatch:
 
 permissions:
@@ -23,18 +23,18 @@ jobs:
       - uses: actions/checkout@v6
 
       - name: Make scripts executable
-        run: chmod +x bin/symfony-context hooks/session-start.sh
+        run: chmod +x tools/symfony-context hooks/session-start.sh
 
       - name: Syntax check under the default and the system shell
         run: |
           set -euo pipefail
-          bash -n bin/symfony-context
+          bash -n tools/symfony-context
           bash -n hooks/session-start.sh
           # macOS ships bash 3.2.57; this is the guard against bash 4+ builtins
           # such as `mapfile` creeping back into the script.
           if [ -x /bin/bash ]; then
             /bin/bash --version | head -1
-            /bin/bash -n bin/symfony-context
+            /bin/bash -n tools/symfony-context
             /bin/bash -n hooks/session-start.sh
           fi
 
@@ -43,7 +43,7 @@ jobs:
           set -euo pipefail
           empty=$(mktemp -d)
           for fmt in json markdown env; do
-            out=$(cd "$empty" && /bin/bash "$GITHUB_WORKSPACE/bin/symfony-context" --format="$fmt")
+            out=$(cd "$empty" && /bin/bash "$GITHUB_WORKSPACE/tools/symfony-context" --format="$fmt")
             if [ -n "$out" ]; then
               echo "::error::--format=$fmt produced output with no Symfony app: $out"
               exit 1
@@ -73,7 +73,7 @@ jobs:
           EOF
 
           cd "$app"
-          json=$(/bin/bash "$GITHUB_WORKSPACE/bin/symfony-context" --format=json)
+          json=$(/bin/bash "$GITHUB_WORKSPACE/tools/symfony-context" --format=json)
           echo "$json"
 
           jq -e . >/dev/null <<<"$json" || { echo "::error::--format=json is not valid JSON"; exit 1; }
@@ -89,20 +89,20 @@ jobs:
             *) echo "::error::test command ignores the detected framework"; exit 1 ;;
           esac
 
-          md=$(/bin/bash "$GITHUB_WORKSPACE/bin/symfony-context" --format=markdown)
+          md=$(/bin/bash "$GITHUB_WORKSPACE/tools/symfony-context" --format=markdown)
           grep -q '^## Symfony project context' <<<"$md" || { echo "::error::markdown header missing"; exit 1; }
           if jq -e . >/dev/null 2>&1 <<<"$md"; then
             echo "::error::markdown output parses as JSON; SessionStart would treat it as structured output"
             exit 1
           fi
 
-          env_out=$(/bin/bash "$GITHUB_WORKSPACE/bin/symfony-context" --format=env)
+          env_out=$(/bin/bash "$GITHUB_WORKSPACE/tools/symfony-context" --format=env)
           grep -q '^SYMFONY_VERSION=7.4$' <<<"$env_out" || { echo "::error::env output missing SYMFONY_VERSION"; exit 1; }
 
       - name: Reject an unknown format
         run: |
           set +e
-          /bin/bash bin/symfony-context --format=xml >/dev/null 2>&1
+          /bin/bash tools/symfony-context --format=xml >/dev/null 2>&1
           rc=$?
           set -e
           test "$rc" -eq 64 || { echo "::error::expected exit 64 for an unknown format, got $rc"; exit 1; }

@@ -22,7 +22,7 @@ Paths below are relative to the root of this repository.
 
 ## Runtime context
 
-Run `./bin/symfony-context` before the first command of a session. It detects
+Run `./tools/symfony-context` before the first command of a session. It detects
 the Symfony version, API Platform, the Docker setup, the test framework, and
 prints the correctly prefixed `console`, `composer` and test commands.
 Use `--format=markdown` for a readable block, `--format=env` for scripts.
