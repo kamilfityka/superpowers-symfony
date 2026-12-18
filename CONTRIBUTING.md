@@ -107,5 +107,5 @@ bun run test
 ```
 
 CI runs the same three checks, plus a relative-link check and the
-`bin/symfony-context` test matrix on Linux and macOS (including stock bash 3.2 —
+`tools/symfony-context` test matrix on Linux and macOS (including stock bash 3.2 —
 do not introduce `mapfile` or other bash 4+ builtins into that script).

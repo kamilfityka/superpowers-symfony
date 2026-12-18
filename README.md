@@ -81,14 +81,14 @@ harness uses — nothing specific to install for them.
 
 ## Runtime detection
 
-`bin/symfony-context` detects the Symfony version, API Platform, the Docker setup
+`tools/symfony-context` detects the Symfony version, API Platform, the Docker setup
 (Symfony Docker / DDEV / Compose / host) and the test framework, then prints the
 correctly prefixed `bin/console`, `composer` and test commands.
 
 ```bash
-./bin/symfony-context                    # JSON
-./bin/symfony-context --format=markdown  # a context block for any agent
-./bin/symfony-context --format=env       # for scripts and CI
+./tools/symfony-context                    # JSON
+./tools/symfony-context --format=markdown  # a context block for any agent
+./tools/symfony-context --format=env       # for scripts and CI
 ```
 
 Claude Code runs it automatically at session start. Other harnesses are told to
@@ -247,7 +247,7 @@ superpowers-symfony/
 │   ├── skills/<name>/        #   44 skills: SKILL.md (+ reference.md)
 │   ├── agents/               #   7 agents
 │   └── commands/             #   13 commands
-├── bin/symfony-context       # portable environment detection
+├── tools/symfony-context     # portable environment detection
 ├── scripts/
 │   ├── build.ts              #   content/ -> every harness adapter
 │   ├── validate.ts           #   pivot, artifacts, packaging

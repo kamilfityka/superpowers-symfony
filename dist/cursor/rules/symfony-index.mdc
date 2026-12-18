@@ -11,7 +11,7 @@ Version-accurate Symfony expertise for coding agents: API Platform 5 (4.x suppor
 
 44 skills are available in this repository. Open the one that matches the task before writing code.
 
-Run `./bin/symfony-context` first to detect the Symfony version, Docker setup
+Run `./tools/symfony-context` first to detect the Symfony version, Docker setup
 and test runner before issuing any command.
 
 - **API Platform**: api-platform-dto-resources, api-platform-filters, api-platform-resources, api-platform-security, api-platform-serialization, api-platform-state-providers, api-platform-tests, api-platform-versioning

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Claude Code SessionStart hook: a thin wrapper around the harness-agnostic
-# bin/symfony-context.
+# tools/symfony-context.
 #
 # It prints plain Markdown, which SessionStart appends to the session context.
 # The previous version printed a bare JSON object; SessionStart parses valid
@@ -13,4 +13,4 @@ set -euo pipefail
 
 ROOT="${CLAUDE_PLUGIN_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
 
-exec "$ROOT/bin/symfony-context" --format=markdown
+exec "$ROOT/tools/symfony-context" --format=markdown
